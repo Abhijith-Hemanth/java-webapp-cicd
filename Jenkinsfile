@@ -67,32 +67,26 @@ pipeline {
         }
 
 
-        stage('Deploy Container') {
+      stage('Deploy Container') {
 
-            steps {
+    steps {
 
-                echo "Deploying application"
+        sh '''
 
-                sh '''
+        docker stop java-webapp-container || true
 
-                docker stop java-webapp-container || true
-
-                docker rm java-webapp-container || true
+        docker rm java-webapp-container || true
 
 
-                docker run -d \
-                --name java-webapp-container \
-                -p 8080:8080 \
-                $DOCKER_IMAGE:$IMAGE_TAG
+        docker run -d \
+        --name java-webapp-container \
+        -p 9090:8080 \
+        $DOCKER_IMAGE:$IMAGE_TAG
 
-                '''
-
-            }
-        }
+        '''
 
     }
-
-
+}
     post {
 
         success {
