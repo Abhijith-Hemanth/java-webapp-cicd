@@ -27,7 +27,7 @@
                 <p class="intro">A simple, reliable web application built to showcase a modern delivery pipeline — from source code to production.</p>
                 <div class="status" role="status">
                     <span class="status-dot" aria-hidden="true"></span>
-                    Deployment Successful
+                    Deployment  is Successful
                 </div>
             </div>
 
